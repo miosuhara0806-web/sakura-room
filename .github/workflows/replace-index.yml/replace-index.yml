@@ -1,0 +1,19 @@
+name: Replace index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html
+        run: |
+          cp SakuraRoom-v1.0.1_4_j0t0.html index.html
+          rm SakuraRoom-v1.0.1_4_j0t0.html
+          git config user.name "miosuhara0806-web"
+          git config user.email "miosuhara0806-web@users.noreply.github.com"
+          git add -A
+          git commit -m "Sakura Room v1.0.1（ファビコン追加・リセット機能を本体に統合）"
+          git push
